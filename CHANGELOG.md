@@ -1,5 +1,10 @@
 # Changelog
 
+## Website - 2026-12-23
+
+- Website with a CVSS score tool. A test compares it with the code in the skill for all 2,592 possible answers
+- The plugin now lives in `plugin/`, so an install brings only what it needs
+
 ## 1.0.0 - 2026-12-23
 
 - First version: scope, plan, safe testing, evidence, CVSS 3.1 scoring, report, retest and disclosure

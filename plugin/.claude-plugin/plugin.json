@@ -7,7 +7,7 @@
     "name": "Geemal Fernando",
     "url": "https://github.com/geemalfernando"
   },
-  "homepage": "https://github.com/geemalfernando/ethical-hacking-skill",
+  "homepage": "https://ethical-hacking-skill.vercel.app",
   "repository": "https://github.com/geemalfernando/ethical-hacking-skill",
   "license": "MIT",
   "keywords": [
@@ -21,5 +21,7 @@
     "pentest-report",
     "cybersecurity",
     "claude-skill"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/geemalfernando/ethical-hacking-skill/blob/main/plugin/PRIVACY.md",
+  "supportUrl": "https://github.com/geemalfernando/ethical-hacking-skill/issues"
 }

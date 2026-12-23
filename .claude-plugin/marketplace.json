@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "ethical-hacking",
-      "source": "./",
+      "source": "./plugin",
       "description": "Plan authorised security tests, check findings, score them with CVSS and write clear pentest reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
       "keywords": [
         "ethical-hacking",

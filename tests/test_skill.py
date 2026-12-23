@@ -1,12 +1,15 @@
 """Checks the scoring code inside SKILL.md, the example report and the plugin files."""
+import itertools
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SKILL = (ROOT / "skills/ethical-hacking/SKILL.md").read_text(encoding="utf-8")
+SKILL = (ROOT / "plugin/skills/ethical-hacking/SKILL.md").read_text(encoding="utf-8")
 space: dict = {}
 exec(re.search(r"```python\n(.*?)```", SKILL, re.S)[1], space)
 cvss31 = space["cvss31"]
@@ -39,8 +42,18 @@ def test_skill_header():
 
 
 def test_plugin_files_agree():
-    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    plugin = json.loads((ROOT / "plugin/.claude-plugin/plugin.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
     assert market["plugins"][0]["name"] == plugin["name"] == "ethical-hacking"
     assert f"/plugin install {plugin['name']}@{market['name']}" in (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"## {plugin['version']} " in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
+def test_website_gives_the_same_scores():
+    parts = {"AV": "NALP", "AC": "LH", "PR": "NLH", "UI": "NR", "S": "UC", "C": "HLN", "I": "HLN", "A": "HLN"}
+    vectors = ["/".join(f"{k}:{v}" for k, v in zip(parts, x, strict=True)) for x in itertools.product(*parts.values())]
+    code = "import {cvss31} from './site/public/cvss.js';let t='';for await(const c of process.stdin)t+=c;console.log(JSON.stringify(JSON.parse(t).map(cvss31)))"
+    run = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, input=json.dumps(vectors), capture_output=True, text=True, check=True)
+    assert len(vectors) == 2592
+    assert [tuple(x) for x in json.loads(run.stdout)] == [cvss31(v) for v in vectors]
