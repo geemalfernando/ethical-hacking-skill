@@ -40,9 +40,10 @@ def test_example_report_has_the_right_scores():
 
 
 def test_skill_header():
-    head = re.match(r"---\nname: (.+)\ndescription: \"(.+)\"\n---\n", SKILL)
+    head = re.match(r"---\nname: (.+)\ndescription: \"(.+)\"\nlicense: (.+)\n---\n", SKILL)
     assert head and head[1] == "ethical-hacking"
     assert len(head[2]) <= 1024
+    assert head[3] == json.loads((ROOT / "plugin/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["license"]
 
 
 def test_plugin_files_agree():

@@ -1,6 +1,7 @@
 ---
 name: ethical-hacking
 description: "Use for authorised security testing: pentest or bug bounty scope and planning, safe test checklists, reviewing findings, CVSS scores, load testing, pentest reports, retests, disclosure mails, and lab or CTF notes."
+license: MIT OR Apache-2.0
 ---
 
 # Ethical hacking

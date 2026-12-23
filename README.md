@@ -1,6 +1,6 @@
-# Ethical Hacking, a skill for Claude
+# Ethical Hacking, a skill for AI coding tools
 
-**You found a security problem. Now you need a score, a fix and a report that people will read.** This free skill helps you with that, and with everything before it: getting permission, planning the test, and testing without breaking things.
+**You found a security problem. Now you need a score, a fix and a report that people will read.** This free skill for Codex, Cursor, Copilot, Gemini, Claude and other AI tools helps you with that, and with everything before it: getting permission, planning the test, and testing without breaking things.
 
 ![On the left, messy handwritten notes about a bug in a web shop. On the right, the finished report: a title, a score of 6.5, what could happen, how to fix it, and the evidence.](docs/notes-to-report.png)
 
@@ -10,7 +10,17 @@
 
 ## Install
 
-**In Claude Code**, run these two lines:
+**In any AI coding tool** (Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, OpenCode, Cline, Claude Code and more), run this in your project:
+
+```
+npx skills add geemalfernando/ethical-hacking-skill
+```
+
+It asks which tools you use. You need Node.js. The installer is the open [skills tool from Vercel](https://github.com/vercel-labs/skills), which counts installs without names. Set `DISABLE_TELEMETRY=1` to turn that off.
+
+**By hand:** copy the folder [`plugin/skills/ethical-hacking`](plugin/skills/ethical-hacking) into `.agents/skills/` in your project.
+
+**As a Claude Code plugin**, run these two lines:
 
 ```
 /plugin marketplace add geemalfernando/ethical-hacking-skill
@@ -19,7 +29,7 @@
 
 **In the Claude app**, [download the zip](https://ethical-hacking-skill.vercel.app/install) and upload it where you manage your skills.
 
-Then just talk to Claude:
+Then just ask your AI tool:
 
 > Help me plan a security test of my own web app
 
@@ -58,9 +68,9 @@ No permission for a system? Then it helps you practise on a lab on your own comp
 ## Please be careful
 
 - **Ask first.** Only test systems that you own or have written permission for. Laws differ by country, and this is not legal advice.
-- **Check everything.** Claude can be wrong. Look at every finding yourself before you send a report.
+- **Check everything.** AI can be wrong. Look at every finding yourself before you send a report.
 - **Hide secrets.** Remove passwords, tokens and personal data before you paste anything into a chat.
-- **Know what is tested.** The score code and the load test script have automatic tests. The rest are instructions for Claude, so results can vary.
+- **Know what is tested.** The score code and the load test script have automatic tests. The rest are instructions for the AI, so results can vary.
 
 ## Say hi
 
@@ -72,4 +82,4 @@ If something is wrong or missing, please [open an issue](https://github.com/geem
 
 You can use this under the [MIT license](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), whichever you like better. If you send a change, it is shared under both. The fonts on the website have their own [open license](site/public/fonts).
 
-Not an official Anthropic product.
+Not an official product of any company named here.
