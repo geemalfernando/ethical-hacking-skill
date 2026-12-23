@@ -35,7 +35,7 @@ if (form) {
   const $ = id => document.getElementById(id), title = $("finding");
   const draw = () => {
     const d = new FormData(form), vector = "CVSS:3.1/" + ASK.map(([k]) => `${k}:${d.get(k)}`).join("/"), [score, level] = cvss31(vector);
-    $("score").textContent = score.toFixed(1); $("level").textContent = level;
+    $("score").firstChild.data = score.toFixed(1); $("level").textContent = level;
     $("sheet").dataset.level = level; $("vector").textContent = vector;
     $("bar").style.width = score * 10 + "%";
     $("copy").dataset.copy = `${title.value.trim() || "Finding"}\nSeverity: ${score.toFixed(1)} ${level}\n${vector}`;
