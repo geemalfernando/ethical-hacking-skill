@@ -1,0 +1,29 @@
+{
+  "name": "geemal-security",
+  "owner": {
+    "name": "Geemal Fernando"
+  },
+  "metadata": {
+    "description": "Security skills by Geemal Fernando"
+  },
+  "plugins": [
+    {
+      "name": "ethical-hacking",
+      "source": "./",
+      "description": "Plan authorised security tests, check findings, score them with CVSS and write clear pentest reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
+      "keywords": [
+        "ethical-hacking",
+        "pentest",
+        "penetration-testing",
+        "bug-bounty",
+        "security-testing",
+        "cvss",
+        "owasp",
+        "pentest-report",
+        "cybersecurity",
+        "claude-skill"
+      ],
+      "category": "security"
+    }
+  ]
+}
