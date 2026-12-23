@@ -4,6 +4,9 @@ import json
 import re
 import shutil
 import subprocess
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -11,7 +14,8 @@ import pytest
 ROOT = Path(__file__).parents[1]
 SKILL = (ROOT / "plugin/skills/ethical-hacking/SKILL.md").read_text(encoding="utf-8")
 space: dict = {}
-exec(re.search(r"```python\n(.*?)```", SKILL, re.S)[1], space)
+CODE = re.findall(r"```python\n(.*?)```", SKILL, re.S)
+exec(CODE[0], space)
 cvss31 = space["cvss31"]
 
 
@@ -57,3 +61,37 @@ def test_website_gives_the_same_scores():
     run = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, input=json.dumps(vectors), capture_output=True, text=True, check=True)
     assert len(vectors) == 2592
     assert [tuple(x) for x in json.loads(run.stdout)] == [cvss31(v) for v in vectors]
+
+
+@pytest.mark.parametrize(("status", "exit_code"), [(200, 0), (500, 1)])
+def test_load_test_stops_by_itself(tmp_path, status, exit_code):
+    """The script from the skill, only faster, against a small server on this computer."""
+    seen = []
+
+    class Page(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append(self.headers["User-Agent"])
+            self.send_response(status)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    script = CODE[1]
+    for old, new in (("between(1, 4)", "between(0.1, 0.2)"), ("(60, 2), (180,", "(2, 2), (4,"), ("(480,", "(8,")):
+        assert old in script
+        script = script.replace(old, new)
+    (tmp_path / "loadtest.py").write_text(script, encoding="utf-8")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Page)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    run = subprocess.run([sys.executable, "-m", "locust", "-f", "loadtest.py", "--headless", "--host", f"http://127.0.0.1:{server.server_port}"],
+                         cwd=tmp_path, capture_output=True, text=True, timeout=60)
+    server.shutdown()
+    assert run.returncode == exit_code, run.stdout + run.stderr
+    assert ("STOPPED" in run.stdout) == (status == 500)
+    assert set(seen) == {"load-test (contact: you@example.com)"}
+
+
+def test_load_test_has_a_limit():
+    assert "PEAK = min(int(os.getenv(\"PEAK\", \"10\")), 50)" in CODE[1]

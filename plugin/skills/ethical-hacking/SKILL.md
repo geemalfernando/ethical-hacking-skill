@@ -1,6 +1,6 @@
 ---
 name: ethical-hacking
-description: "Use for authorised security testing: pentest or bug bounty scope and planning, safe test checklists, reviewing findings, CVSS scores, pentest reports, retests, disclosure mails, and lab or CTF notes."
+description: "Use for authorised security testing: pentest or bug bounty scope and planning, safe test checklists, reviewing findings, CVSS scores, load testing, pentest reports, retests, disclosure mails, and lab or CTF notes."
 ---
 
 # Ethical hacking
@@ -52,7 +52,7 @@ For APIs, mobile, cloud or networks, build the table from a current public guide
 - Use the tester's own two test accounts for access control checks, never real users' accounts.
 - Prove a problem with the smallest harmless step, then stop. One record of your own test data is enough.
 - If real personal data shows up, stop, don't save it, and tell the owner.
-- No denial of service, no changes to live data, and no leftover accounts or files.
+- No denial of service. Load tests follow their own section below. No changes to live data, and no leftover accounts or files.
 - Write down everything that was created, and clean it up at the end.
 
 This skill doesn't write exploit code, malware, phishing pages, or ways to avoid detection. When asked, say so in one line. Then help with what gets the problem fixed: how to confirm it safely, what the impact is, how to fix it, and how to detect it.
@@ -144,6 +144,72 @@ Sort findings by risk. Check that every finding has evidence and a fix, and that
 **Disclosure to an outside owner:** use their security contact, `security.txt` or bounty form. Say what was found, where, the impact and how to repeat it. Be polite, ask for a reply date, and never ask for money in exchange for silence. Agree on a date before publishing anything. If they don't answer, suggest the national CERT.
 
 If the user found something by accident without permission, tell them to stop testing, keep only what is needed to explain it, and report it.
+
+## Load testing
+
+A load test answers: how many normal visitors can the system handle before it gets slow? The same traffic without permission is an attack, so the rules are stricter here.
+
+**Before the test, all of these must be true:**
+
+- The owner agreed in writing to a load test, with the most visitors, the time and the address. Permission for a security test is not enough.
+- The hosting provider, CDN and other services behind it allow it. Look up their current rules. Many want to know first, and some forbid it.
+- It runs on a staging copy. For a live system, pick a quiet time and have someone ready who can stop it.
+- Mails, payments and other outside services are in test mode.
+
+If one is missing, help to get it, and don't write or run the test yet. A test on the user's own computer needs none of this.
+
+Don't help to load a system of somebody else, to spread the traffic over many machines or addresses, to get past rate limits or bot protection, or to take something down.
+
+**Pick the size from real numbers.** Visitors at the same time = visits per hour x minutes per visit / 60. With 600 visits per hour and 4 minutes each, that is 40.
+
+| Test | Visitors | Question |
+|---|---|---|
+| Smoke | 1 to 2, one minute | Does the script work? Always start here |
+| Load | the busiest normal hour | Is it fast enough on a busy day? |
+| Stress | step by step above that, staging only | What gets slow first? Stop at the agreed limit |
+| Soak | normal load for hours | Does it get slower over time? |
+
+**Script** for Locust (`pip install locust`). It goes up slowly and stops by itself. Change the pages to what real visitors do, and set the contact address.
+
+```python
+import os
+
+from locust import HttpUser, LoadTestShape, between, task
+
+PEAK = min(int(os.getenv("PEAK", "10")), 50)   # visitors at the same time. Raise 50 only if the permission says so
+MAX_ERRORS, MAX_MS = 0.02, 800                 # stop above 2% errors, or when the slowest 5% take over 0.8 seconds
+
+
+class Visitor(HttpUser):
+    wait_time = between(1, 4)                  # people read before they click
+
+    def on_start(self):
+        self.client.headers["User-Agent"] = "load-test (contact: you@example.com)"   # the owner sees who it is
+
+    @task
+    def home(self):
+        self.client.get("/", timeout=10)
+
+
+class Steps(LoadTestShape):
+    steps = [(60, 2), (180, PEAK // 2 or 1), (480, PEAK)]   # until second 60: 2 visitors, and so on
+
+    def tick(self):
+        total = self.runner.stats.total
+        slow = total.get_current_response_time_percentile(0.95) or 0
+        if total.num_requests >= 20 and (total.fail_ratio > MAX_ERRORS or slow > MAX_MS):
+            print(f"STOPPED: {total.fail_ratio:.0%} errors, slowest 5% over {slow:.0f} ms, {self.get_current_user_count()} visitors")
+            self.runner.environment.process_exit_code = 1
+            return None
+        users = next((u for end, u in self.steps if self.get_run_time() < end), None)
+        return users and (users, 1)
+```
+
+Run: `PEAK=10 locust -f loadtest.py --headless --host http://localhost:8000`
+
+Watch the server at the same time: processor, memory, database and error log. Stop when the owner asks, or when real visitors are affected.
+
+**Report:** number of visitors, requests per second, middle and slowest 5% response time, errors, what got slow first, and how to fix it, such as caching, a database index or smaller pages. Then run the same test again. Say what was not tested. A result from a laptop or a staging copy doesn't prove how the live system behaves.
 
 ## Labs and learning
 
