@@ -2,6 +2,8 @@
 
 It helps you plan a security test, check what you found, score it, and write a report that people understand and act on.
 
+**[See the website](https://ethical-hacking-skill.vercel.app)**, with a CVSS score tool you can use right away.
+
 For pentesters, bug bounty hunters and students. Free and open source.
 
 ## What it does
@@ -32,7 +34,7 @@ It doesn't write exploits, malware or phishing pages, and it doesn't help to avo
 /plugin install ethical-hacking@geemal-security
 ```
 
-**Claude app:** zip the folder `skills/ethical-hacking` and upload it where you manage your skills.
+**Claude app:** [download the zip](https://ethical-hacking-skill.vercel.app/install) and upload it where you manage your skills.
 
 ## Try it
 

@@ -1,0 +1,13 @@
+<!-- title: Ethical Hacking: a Claude skill for legal security testing
+description: Score a security finding with 8 simple questions, and get a free Claude skill that helps you plan legal tests and write clear reports. -->
+<div class="vest"><div class="wrap"><h1>Hack with permission. Report it so it gets fixed.</h1>
+<p class="lead">A free Claude skill for security testers and students. It helps you plan a legal test, check what you found, and write a report people understand.</p>
+<div class="actions"><a class="button" href="/install">Install it</a><a href="/example">Read an example report</a></div></div></div>
+<div class="strip"><div class="wrap"><ul><li>Asks for permission first</li><li>Calculates the score with code</li><li>Free and open source</li></ul></div></div>
+<section><div class="wrap"><h2>How bad is it? Answer 8 questions</h2><p style="margin-top:16px">This is the CVSS 3.1 score that security reports use, in normal words. Pick an example or describe your own finding. Nothing leaves your browser.</p>
+<div id="cases" class="cases"></div>
+<div id="tool" class="tool" hidden><form id="ask"></form>
+<div id="sheet" class="sheet"><label for="finding">Your finding</label><input id="finding" maxlength="120" autocomplete="off"><div role="status"><div class="num"><span id="score"></span><span id="level"></span></div></div><div class="meter" aria-hidden="true"><div id="bar"></div></div><p id="vector"></p><button id="copy" class="button" type="button" data-copy="">Copy for my report</button><p class="small">The score is not the whole story. Also say what it means for this business.</p></div></div>
+<noscript><p>The score tool needs JavaScript.</p></noscript></div></section>
+<section class="grey"><div class="wrap two"><h2>The first question is always the same: who said you may?</h2><div><p>The same test is a job with permission, and a crime without it. So the skill asks who owns the system and what you may touch.</p><p>No permission? Then it helps you practise on a lab on your own computer instead.</p><p><a href="/how-it-works">See all the steps</a></p></div></div></section>
+<section><div class="wrap two"><h2>What it won't do</h2><div><p>It doesn't write exploits, malware or phishing pages, and it doesn't help to hide from detection.</p><p>It helps with the part that gets things fixed: confirm the problem safely, explain it, fix it, and notice it next time.</p></div></div></section>
