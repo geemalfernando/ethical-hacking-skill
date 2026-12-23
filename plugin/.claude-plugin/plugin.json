@@ -9,7 +9,7 @@
   },
   "homepage": "https://ethical-hacking-skill.vercel.app",
   "repository": "https://github.com/geemalfernando/ethical-hacking-skill",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "keywords": [
     "ethical-hacking",
     "pentest",

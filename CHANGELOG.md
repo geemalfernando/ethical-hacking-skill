@@ -1,5 +1,9 @@
 # Changelog
 
+## License - 2026-12-23
+
+- You can now choose between the MIT license and the Apache License 2.0
+
 ## 1.1.0 - 2026-12-23
 
 - Load testing: permission first, the right size, a Locust script that stops by itself, and what to report

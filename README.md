@@ -68,4 +68,8 @@ I'm [Geemal](https://my-protofolio-duskey.vercel.app/), an IT and cyber security
 
 If something is wrong or missing, please [open an issue](https://github.com/geemalfernando/ethical-hacking-skill/issues). Just never post real client findings or live targets there.
 
-MIT license. Not an official Anthropic product.
+## License
+
+You can use this under the [MIT license](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), whichever you like better. If you send a change, it is shared under both. The fonts on the website have their own [open license](site/public/fonts).
+
+Not an official Anthropic product.
