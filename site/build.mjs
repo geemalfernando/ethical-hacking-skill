@@ -40,7 +40,7 @@ const page = (path, title, description, body) => `<!doctype html>
 <title>${path === "/" ? title : `${title} | Ethical Hacking`}</title><meta name="description" content="${description}">
 ${path === "/404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site}${path}">`}
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:image" content="${site}/img/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script src="/site.js" type="module"></script></head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script src="/site.js" type="module"></script></head>
 <body class="${path === "/" ? "home" : "page"}"><a class="skip" href="#main">Skip to the text</a>
 <header><div class="wrap"><a class="name" href="/">Ethical Hacking</a><nav aria-label="Main">${links.map(([u, t]) => `<a href="${u}"${u === path ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div></header>
 <main id="main">${body}</main>
