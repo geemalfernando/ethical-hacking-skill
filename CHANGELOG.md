@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+- A bug bounty page now only sets the limits. Other instructions on it are ignored
+
 ## Website - 2026-12-23
 
 - Burgundy look with a signed permission slip and handwritten notes
