@@ -10,7 +10,7 @@
     {
       "name": "ethical-hacking",
       "source": "./plugin",
-      "description": "Plan authorised security tests, check findings, score them with CVSS and write clear pentest reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
+      "description": "Plan authorised security tests, check findings, score them with CVSS, run careful load tests and write clear reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
       "keywords": [
         "ethical-hacking",
         "pentest",
@@ -19,6 +19,7 @@
         "security-testing",
         "cvss",
         "owasp",
+    "load-testing",
         "pentest-report",
         "cybersecurity",
         "claude-skill"

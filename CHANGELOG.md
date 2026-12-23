@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 - 2026-12-23
+
+- Load testing: permission first, the right size, a Locust script that stops by itself, and what to report
+
 ## 1.0.1 - 2026-12-23
 
 - A bug bounty page now only sets the limits. Other instructions on it are ignored

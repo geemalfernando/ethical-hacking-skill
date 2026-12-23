@@ -1,8 +1,8 @@
 {
   "name": "ethical-hacking",
   "displayName": "Ethical Hacking",
-  "version": "1.0.1",
-  "description": "Plan authorised security tests, check findings, score them with CVSS and write clear pentest reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
+  "version": "1.1.0",
+  "description": "Plan authorised security tests, check findings, score them with CVSS, run careful load tests and write clear reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
   "author": {
     "name": "Geemal Fernando",
     "url": "https://github.com/geemalfernando"
@@ -18,6 +18,7 @@
     "security-testing",
     "cvss",
     "owasp",
+    "load-testing",
     "pentest-report",
     "cybersecurity",
     "claude-skill"
