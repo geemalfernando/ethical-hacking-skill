@@ -85,7 +85,12 @@ Use CVSS 3.1 unless the client or program wants something else, such as CVSS 4.0
 
 ```python
 def cvss31(vector):
-    m = dict(p.split(":") for p in vector.replace("CVSS:3.1/", "").split("/"))
+    if not vector.startswith("CVSS:3.1/"):
+        raise ValueError("this code is only for CVSS 3.1, and the vector must start with CVSS:3.1/")
+    m = dict(p.partition(":")[::2] for p in vector.split("/")[1:])
+    allowed = {"AV": "NALP", "AC": "LH", "PR": "NLH", "UI": "NR", "S": "UC", "C": "HLN", "I": "HLN", "A": "HLN"}
+    if wrong := [k for k, v in allowed.items() if len(m.get(k, "")) != 1 or m[k] not in v]:
+        raise ValueError("missing or wrong: " + ", ".join(wrong))
     changed = m["S"] == "C"
     pr = {"N": .85, "L": .68 if changed else .62, "H": .5 if changed else .27}[m["PR"]]
     cia = {"H": .56, "L": .22, "N": 0}
@@ -100,6 +105,17 @@ def cvss31(vector):
 ```
 
 Check: `cvss31("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H")` gives `(9.8, 'Critical')`.
+
+**CVSS 4.0** is not the same with new letters. It has other questions: AT (does the attack need special conditions?), three values for UI, and separate damage for the tested system (VC, VI, VA) and for other systems behind it (SC, SI, SA). There is no S. So go through the questions again, and never translate a 3.1 vector. The score comes from a long table, so use the library from Red Hat (`pip install cvss`):
+
+```python
+from cvss import CVSS4
+
+score = CVSS4("CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N")
+print(score.base_score, score.severity)   # 9.3 Critical
+```
+
+Look in the contract or on the policy page which version counts, before you score anything. Always write the version next to the score. A 7.5 in 3.1 and a 7.5 in 4.0 are not the same, so use one version in the whole report.
 
 If no code can run, give the vector and send the user to the official FIRST calculator for the score.
 

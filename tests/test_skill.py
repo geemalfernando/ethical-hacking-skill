@@ -32,6 +32,29 @@ def test_known_scores(vector, score, level):
     assert cvss31("CVSS:3.1/" + vector) == (score, level)
 
 
+@pytest.mark.parametrize(("vector", "says"), [
+    ("CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N", "only for CVSS 3.1"), ("AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "must start with"),
+    ("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/C:H/I:H/A:H", "wrong: S$"), ("CVSS:3.1/AV:X/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:HH", "wrong: AV, A$"), ("CVSS:3.1/", "AV, AC"),
+])
+def test_wrong_vectors_get_a_clear_message(vector, says):
+    with pytest.raises(ValueError, match=says):
+        cvss31(vector)
+
+
+def test_same_scores_as_the_red_hat_library():
+    from cvss import CVSS3
+    parts = {"AV": "NALP", "AC": "LH", "PR": "NLH", "UI": "NR", "S": "UC", "C": "HLN", "I": "HLN", "A": "HLN"}
+    for x in itertools.product(*parts.values()):
+        v = "CVSS:3.1/" + "/".join(f"{k}:{y}" for k, y in zip(parts, x, strict=True))
+        c = CVSS3(v)
+        assert cvss31(v) == (float(c.base_score), c.severities()[0]), v
+
+
+def test_cvss_4_example_is_right(capsys):
+    exec(CODE[1], {})
+    assert capsys.readouterr().out.strip() == re.search(r"# (9\.3 Critical)", CODE[1])[1]
+
+
 def test_example_report_has_the_right_scores():
     found = re.findall(r"\*\*Severity:\*\* ([\d.]+) (\w+), `(CVSS[^`]+)`", (ROOT / "examples/report.md").read_text(encoding="utf-8"))
     assert len(found) == 2
@@ -61,7 +84,7 @@ def test_website_gives_the_same_scores():
     code = "import {cvss31} from './site/public/cvss.js';let t='';for await(const c of process.stdin)t+=c;console.log(JSON.stringify(JSON.parse(t).map(cvss31)))"
     run = subprocess.run(["node", "--input-type=module", "-e", code], cwd=ROOT, input=json.dumps(vectors), capture_output=True, text=True, check=True)
     assert len(vectors) == 2592
-    assert [tuple(x) for x in json.loads(run.stdout)] == [cvss31(v) for v in vectors]
+    assert [tuple(x) for x in json.loads(run.stdout)] == [cvss31("CVSS:3.1/" + v) for v in vectors]
 
 
 @pytest.mark.parametrize(("status", "exit_code"), [(200, 0), (500, 1)])
@@ -79,7 +102,7 @@ def test_load_test_stops_by_itself(tmp_path, status, exit_code):
         def log_message(self, *args):
             pass
 
-    script = CODE[1]
+    script = CODE[2]
     for old, new in (("between(1, 4)", "between(0.1, 0.2)"), ("(60, 2), (180,", "(2, 2), (4,"), ("(480,", "(8,")):
         assert old in script
         script = script.replace(old, new)
@@ -95,4 +118,4 @@ def test_load_test_stops_by_itself(tmp_path, status, exit_code):
 
 
 def test_load_test_has_a_limit():
-    assert "PEAK = min(int(os.getenv(\"PEAK\", \"10\")), 50)" in CODE[1]
+    assert "PEAK = min(int(os.getenv(\"PEAK\", \"10\")), 50)" in CODE[2]
