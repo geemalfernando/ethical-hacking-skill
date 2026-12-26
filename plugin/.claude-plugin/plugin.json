@@ -1,7 +1,7 @@
 {
   "name": "ethical-hacking",
   "displayName": "Ethical Hacking",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Plan authorised security tests, check findings, score them with CVSS, run careful load tests and write clear reports. Asks for permission and scope first. For pentesters, bug bounty hunters and students.",
   "author": {
     "name": "Geemal Fernando",
