@@ -115,7 +115,7 @@ score = CVSS4("CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N")
 print(score.base_score, score.severity)   # 9.3 Critical
 ```
 
-Always write the version next to the score. A 7.5 in 3.1 and a 7.5 in 4.0 are not the same, so use one version in the whole report.
+Look in the contract or on the policy page which version counts, before you score anything. Always write the version next to the score. A 7.5 in 3.1 and a 7.5 in 4.0 are not the same, so use one version in the whole report.
 
 If no code can run, give the vector and send the user to the official FIRST calculator for the score.
 
