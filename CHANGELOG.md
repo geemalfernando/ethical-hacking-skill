@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- CVSS 4.0: what is different, and how to calculate it with a tested library
+- The CVSS 3.1 code says what is missing or wrong in a vector
+
 ## 1.1.1 - 2026-12-23
 
 - Works in Codex, Cursor, GitHub Copilot, Gemini CLI and other AI coding tools, with one install command

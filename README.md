@@ -43,7 +43,7 @@ Then just ask your AI tool:
 |---|---|
 | **Before the test** | Questions about who owns the system and what you may touch, then a short checklist based on OWASP and CIS guides |
 | **During the test** | The smallest harmless way to prove a problem, and what to write down or hide |
-| **When you found something** | A check if it's real, and a CVSS 3.1 score that is calculated with code |
+| **When you found something** | A check if it's real, and a CVSS 3.1 or 4.0 score that is calculated with code |
 | **At the end** | One easy page for the manager, and clear steps and fixes for the developer |
 | **After the fix** | A retest, or a polite mail to the owner of the system |
 
