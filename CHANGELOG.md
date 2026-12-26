@@ -1,7 +1,8 @@
 # Changelog
 
-## Next
+## 1.2.0 - 2026-12-26
 
+- Every release has a `.skill` and a `.zip` file with their hashes
 - CVSS 4.0: what is different, and how to calculate it with a tested library
 - The CVSS 3.1 code says what is missing or wrong in a vector
 
